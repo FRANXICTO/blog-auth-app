@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STARK BLOG — Sistema de Transmisión</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23001a24'/><circle cx='50' cy='50' r='30' fill='%2300d4ff' opacity='0.8'/><circle cx='50' cy='50' r='15' fill='white'/></svg>" />
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav>
+  <div id="nav-logo" class="nav-logo">
+    <div class="arc-reactor"></div>
+    <span class="nav-logo-text">STARK <span>BLOG</span></span>
+  </div>
+  <div class="nav-links">
+    <span id="nav-user" class="nav-user hidden"></span>
+    <button id="nav-new"    class="btn btn-primary hidden">+ Nueva</button>
+    <button id="nav-logout" class="btn btn-ghost hidden">Salir</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ═══════════════════════════════
+       PAGE: LOGIN
+  ════════════════════════════════ -->
+  <section id="page-login">
+    <div class="auth-wrapper">
+      <div class="auth-header">
+        <div class="big-reactor"></div>
+        <h1>ACCESO AL SISTEMA</h1>
+        <p>// STARK INDUSTRIES SECURE TERMINAL v3.0</p>
+      </div>
+
+      <div class="hud-panel auth-form">
+        <div class="hud-panel-corner tl"></div>
+        <div class="hud-panel-corner tr"></div>
+        <div class="hud-panel-corner bl"></div>
+        <div class="hud-panel-corner br"></div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-id">Usuario o Email</label>
+            <input type="text" id="login-id" placeholder="tony@stark.com" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="login-pwd">Contraseña</label>
+            <input type="password" id="login-pwd" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <div id="login-error" class="form-error"></div>
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+            <p class="form-link">¿Sin cuenta? <a id="go-register">Regístrate aquí</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       PAGE: REGISTER
+  ════════════════════════════════ -->
+  <section id="page-register" class="hidden">
+    <div class="auth-wrapper">
+      <div class="auth-header">
+        <div class="big-reactor"></div>
+        <h1>CREAR CUENTA</h1>
+        <p>// NUEVO OPERATIVO — REGISTRO SEGURO</p>
+      </div>
+
+      <div class="hud-panel auth-form">
+        <div class="hud-panel-corner tl"></div>
+        <div class="hud-panel-corner tr"></div>
+        <div class="hud-panel-corner bl"></div>
+        <div class="hud-panel-corner br"></div>
+
+        <form id="register-form">
+          <div class="form-group">
+            <label for="reg-username">Nombre de Usuario</label>
+            <input type="text" id="reg-username" placeholder="IronMan" minlength="3" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" placeholder="tony@stark.com" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-pwd">Contraseña</label>
+            <input type="password" id="reg-pwd" placeholder="Mínimo 6 caracteres" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-pwd2">Confirmar Contraseña</label>
+            <input type="password" id="reg-pwd2" placeholder="Repite la contraseña" required />
+          </div>
+          <div id="register-error" class="form-error"></div>
+          <div class="form-footer">
+            <button type="submit" class="btn btn-gold">Crear Cuenta</button>
+            <p class="form-link">¿Ya tienes cuenta? <a id="go-login">Inicia sesión</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       PAGE: BLOG (listado)
+  ════════════════════════════════ -->
+  <section id="page-blog" class="hidden">
+    <div class="container">
+      <div class="blog-header">
+        <div class="blog-title-area">
+          <h2>TRANSMISIONES <span>ACTIVAS</span></h2>
+          <p class="subtitle">// STARK INDUSTRIES — SYSTEM BROADCAST FEED</p>
+        </div>
+        <button class="btn btn-primary" id="blog-new-btn" onclick="document.getElementById('nav-new').click()">
+          + Nueva Transmisión
+        </button>
+      </div>
+
+      <div id="posts-grid" class="posts-grid">
+        <!-- Posts renderizados por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       PAGE: EDITOR (crear/editar)
+  ════════════════════════════════ -->
+  <section id="page-editor" class="hidden">
+    <div class="container">
+      <div class="editor-header">
+        <h2 id="editor-heading">NUEVA TRANSMISIÓN</h2>
+        <p id="editor-subheading" style="font-family:var(--font-mono);font-size:.75rem;color:var(--text-dim);margin-top:.25rem;">
+          Comparte algo con el mundo.
+        </p>
+      </div>
+
+      <div class="hud-panel">
+        <div class="hud-panel-corner tl"></div>
+        <div class="hud-panel-corner tr"></div>
+        <div class="hud-panel-corner bl"></div>
+        <div class="hud-panel-corner br"></div>
+
+        <form id="editor-form" class="editor-form">
+          <div class="form-group">
+            <label for="editor-title-input">Título de la Publicación</label>
+            <input
+              type="text"
+              id="editor-title-input"
+              placeholder="Ingresa un título descriptivo..."
+              minlength="5"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="editor-content-input">Contenido</label>
+            <textarea
+              id="editor-content-input"
+              placeholder="Escribe el contenido de tu publicación aquí..."
+              rows="10"
+              required
+            ></textarea>
+          </div>
+          <div id="editor-error" class="form-error"></div>
+          <div class="editor-actions">
+            <button type="button" id="editor-cancel" class="btn btn-ghost">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Publicar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════
+       PAGE: DETALLE de post
+  ════════════════════════════════ -->
+  <section id="page-detail" class="hidden">
+    <div class="container">
+      <button id="detail-back" class="detail-back">Volver al blog</button>
+
+      <div class="hud-panel">
+        <div class="hud-panel-corner tl"></div>
+        <div class="hud-panel-corner tr"></div>
+        <div class="hud-panel-corner bl"></div>
+        <div class="hud-panel-corner br"></div>
+
+        <div style="padding: 2rem 2rem 0;">
+          <div class="detail-header">
+            <h1 id="detail-title"></h1>
+            <div class="detail-meta">
+              <span class="post-tag">STARK BLOG</span>
+              <span class="author" id="detail-author" style="font-family:var(--font-mono);font-size:.8rem;color:var(--gold);"></span>
+              <span class="date" id="detail-date" style="font-family:var(--font-mono);font-size:.75rem;color:var(--text-dim);margin-left:auto;"></span>
+            </div>
+          </div>
+          <div class="detail-divider"></div>
+        </div>
+
+        <div id="detail-content" class="detail-content"></div>
+
+        <div id="detail-actions" class="detail-actions" style="padding: 0 2rem 2rem; display:flex; gap:1rem; flex-wrap:wrap;"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<!-- Scripts (orden importante) -->
+<script src="js/auth.js"></script>
+<script src="js/posts.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
